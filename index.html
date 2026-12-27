@@ -17,6 +17,7 @@
   <button>Progress</button>
   <button>Habits</button>
   <button>Journal</button>
+  <button>Review</button>
   <button>Settings</button>
 </nav>
 
@@ -31,11 +32,13 @@
   </header>
 
   <section class="stats">
-    <article><h3>Nourishment</h3><p class="big" id="dashCal">0</p><p class="soft" id="dashGoal"></p><div class="bar"><i id="dashBar"></i></div></article>
+    <article><h3>Nourishment</h3><p class="big" id="dashCal">0</p><p class="soft" id="dashGoal"></p><div class="bar"><i id="dashBar"></i></div><p class="soft" id="dashProtein"></p></article>
     <article><h3>Steps</h3><p class="big" id="dashSteps">0</p><p class="soft" id="dashStepGoal"></p><div class="bar"><i id="dashStepBar"></i></div></article>
-    <article><h3>Water</h3><p class="big" id="water">0</p><p class="soft">of 8 glasses</p><div class="bar"><i id="waterBar"></i></div>
+    <article><h3>Water</h3><p class="big" id="water">0</p><p class="soft" id="waterGoal"></p><div class="bar"><i id="waterBar"></i></div>
       <div class="row"><button id="less" aria-label="Remove a glass">−</button><button id="more">Add a glass</button></div></article>
   </section>
+
+  <article class="weekly"><h2>This week so far</h2><div id="dashWeek"></div></article>
 
   <section class="split">
     <article>
@@ -66,9 +69,13 @@
 <div id="progress" class="page" hidden></div>
 <div id="habits" class="page" hidden></div>
 
+<div id="journal" class="page" hidden></div>
+<div id="review" class="page" hidden></div>
+
 <div id="settings" hidden>
   <h1>Settings and backups</h1>
   <p class="soft intro">Your information stays on this device. Keep backup files private and never upload them to GitHub.</p>
+  <article class="form"><h2>About you and daily targets</h2><p class="soft">Units: kg, cm and grams.</p><div class="grid" id="me"></div><div class="row"><button data-go="Habits">Edit habits</button><button data-go="Workouts">Edit workout programme</button></div></article>
   <article class="form">
     <h2>Nutrition targets</h2>
     <p class="soft">Personal tracking targets, not medical prescriptions. Leave blank until you choose them.</p>
@@ -82,7 +89,7 @@
   <article>
     <h2>Import a backup</h2>
     <p class="soft">This replaces the information on this device.</p>
-    <div class="row"><button id="choose">Choose backup file</button></div>
+    <div class="row"><button id="choose">Choose backup file</button><button id="undo">Undo last import</button></div>
     <input type="file" id="file" accept=".json,application/json" hidden>
     <div id="confirm" hidden>
       <p id="question"></p>
@@ -96,5 +103,6 @@
 <script src="nutrition.js"></script>
 <script src="training.js"></script>
 <script src="tracking.js"></script>
+<script src="journal.js"></script>
 </body>
 </html>

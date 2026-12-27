@@ -93,5 +93,6 @@ document.querySelector('main').addEventListener('click', ev => {
   if (a === 'hedit') { const old = H[id], n = prompt('Rename habit', old)?.trim(); if (!n || H.includes(n)) return;
     H[id] = n; Object.values(L).forEach(d => { if (old in d) { d[n] = d[old]; delete d[old]; } }); commit(); }
 });
+window.refreshTracking = render;
 render();
 })();

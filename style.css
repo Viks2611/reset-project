@@ -69,3 +69,6 @@ summary{font:1.5rem "Cormorant Garamond",Georgia,serif;cursor:pointer;padding:8p
 .page{max-width:680px}
 .page article{margin-top:18px}
 .form label input{width:22px;height:22px;margin:0;flex:none}
+.weekly{margin-bottom:18px}
+.form textarea{margin-top:8px}
+.entry{border-bottom:1px solid var(--line);padding:12px 0;white-space:pre-wrap}
