@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Reset Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Sections">
+  <div class="brand">The Reset Project</div>
+  <button class="on">Dashboard</button>
+  <button>Nutrition</button>
+  <button>Workouts</button>
+  <button>Activity</button>
+  <button>Progress</button>
+  <button>Habits</button>
+  <button>Journal</button>
+  <button>Settings</button>
+</nav>
+
+<main>
+  <header>
+    <div id="day" class="day"></div>
+    <div>
+      <p id="date" class="date"></p>
+      <h1 id="greet">Welcome back</h1>
+      <p class="soft">Sample figures for now, so you can judge the design.</p>
+    </div>
+  </header>
+
+  <section class="stats">
+    <article><h3>Nourishment</h3><p class="big">1,420</p><p class="soft">of 2,000 kcal</p><div class="bar"><i style="width:71%"></i></div></article>
+    <article><h3>Steps</h3><p class="big">6,240</p><p class="soft">of 8,000</p><div class="bar"><i style="width:78%"></i></div></article>
+    <article><h3>Water</h3><p class="big" id="water">0</p><p class="soft">of 8 glasses</p><div class="bar"><i id="waterBar"></i></div>
+      <div class="row"><button id="less" aria-label="Remove a glass">−</button><button id="more">Add a glass</button></div></article>
+  </section>
+
+  <section class="split">
+    <article>
+      <h2>Daily rituals</h2>
+      <p class="soft" id="count"></p>
+      <label><input type="checkbox">Skincare</label>
+      <label><input type="checkbox">Ten minutes outdoors</label>
+      <label><input type="checkbox">Read before bed</label>
+    </article>
+    <div>
+      <article class="feature">
+        <h2>Today’s training</h2>
+        <p class="title">Lower body strength</p>
+        <p class="soft">Five exercises, about 45 minutes</p>
+      </article>
+      <article>
+        <h2>A note to yourself</h2>
+        <textarea id="note" aria-label="Journal note" placeholder="How are you feeling today?"></textarea>
+      </article>
+    </div>
+  </section>
+</main>
+<p id="toast" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
