@@ -42,3 +42,9 @@ nav button{white-space:nowrap}
 main{margin:0;padding:calc(24px + env(safe-area-inset-top)) 16px 110px}
 header{gap:16px}.day{padding-right:16px}
 }
+[hidden]{display:none!important}
+#settings{max-width:640px}
+#settings article{margin-top:18px}
+.intro{margin-top:10px}
+#confirm{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.row{flex-wrap:wrap}
