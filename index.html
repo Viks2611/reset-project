@@ -27,13 +27,12 @@
     <div>
       <p id="date" class="date"></p>
       <h1 id="greet">Welcome back</h1>
-      <p class="soft">Steps are still a sample figure.</p>
     </div>
   </header>
 
   <section class="stats">
     <article><h3>Nourishment</h3><p class="big" id="dashCal">0</p><p class="soft" id="dashGoal"></p><div class="bar"><i id="dashBar"></i></div></article>
-    <article><h3>Steps</h3><p class="big">6,240</p><p class="soft">of 8,000</p><div class="bar"><i style="width:78%"></i></div></article>
+    <article><h3>Steps</h3><p class="big" id="dashSteps">0</p><p class="soft" id="dashStepGoal"></p><div class="bar"><i id="dashStepBar"></i></div></article>
     <article><h3>Water</h3><p class="big" id="water">0</p><p class="soft">of 8 glasses</p><div class="bar"><i id="waterBar"></i></div>
       <div class="row"><button id="less" aria-label="Remove a glass">−</button><button id="more">Add a glass</button></div></article>
   </section>
@@ -42,9 +41,7 @@
     <article>
       <h2>Daily rituals</h2>
       <p class="soft" id="count"></p>
-      <label><input type="checkbox">Skincare</label>
-      <label><input type="checkbox">Ten minutes outdoors</label>
-      <label><input type="checkbox">Read before bed</label>
+      <div id="dashHabits"></div>
     </article>
     <div>
       <article class="feature">
@@ -52,6 +49,7 @@
         <p class="title" id="dashTrain"></p>
         <p class="soft" id="dashTrainInfo"></p>
       </article>
+      <article><h2>Body progress</h2><p class="soft" id="dashBody"></p></article>
       <article>
         <h2>A note to yourself</h2>
         <textarea id="note" aria-label="Journal note" placeholder="How are you feeling today?"></textarea>
@@ -63,6 +61,10 @@
 <div id="nutrition" hidden></div>
 
 <div id="workouts" hidden></div>
+
+<div id="activity" class="page" hidden></div>
+<div id="progress" class="page" hidden></div>
+<div id="habits" class="page" hidden></div>
 
 <div id="settings" hidden>
   <h1>Settings and backups</h1>
@@ -93,5 +95,6 @@
 <script src="app.js"></script>
 <script src="nutrition.js"></script>
 <script src="training.js"></script>
+<script src="tracking.js"></script>
 </body>
 </html>

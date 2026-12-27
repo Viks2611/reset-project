@@ -27,18 +27,6 @@ get('more').onclick = () => { data.water++; showWater(); save(); };
 get('less').onclick = () => { data.water = Math.max(0, data.water - 1); showWater(); save(); };
 showWater();
 
-const boxes = [...document.querySelectorAll('input[type=checkbox]')];
-function showCount() {
-  get('count').textContent = boxes.filter(b => b.checked).length + ' of ' + boxes.length + ' done';
-}
-if (!data.habits || Array.isArray(data.habits)) data.habits = {};
-boxes.forEach(box => {
-  const name = box.parentElement.textContent.trim();
-  box.checked = !!data.habits[name];
-  box.onchange = () => { data.habits[name] = box.checked; showCount(); save(); };
-});
-showCount();
-
 get('note').value = data.note || '';
 get('note').oninput = e => { data.note = e.target.value; save(); };
 
@@ -53,7 +41,7 @@ const navButtons = [...document.querySelectorAll('nav button')];
 navButtons.forEach(button => {
   button.onclick = () => {
     const name = button.textContent;
-    const screens = ['Dashboard', 'Nutrition', 'Workouts', 'Settings'];
+    const screens = ['Dashboard', 'Nutrition', 'Workouts', 'Activity', 'Progress', 'Habits', 'Settings'];
     if (!screens.includes(name)) return toast(name + ' is coming in a later step');
     screens.forEach(s => get(s.toLowerCase()).hidden = s !== name);
     navButtons.forEach(b => b.classList.toggle('on', b === button));
