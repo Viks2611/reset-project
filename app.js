@@ -3,7 +3,7 @@ function load() {
   try { return JSON.parse(localStorage.getItem('resetProject')) || {}; } catch (e) { return {}; }
 }
 function save() {
-  try { localStorage.setItem('resetProject', JSON.stringify(data)); } catch (e) {}
+  try { localStorage.setItem('resetProject', JSON.stringify(data)); } catch (e) { toast('Could not save on this device'); }
 }
 const data = load();
 const get = id => document.getElementById(id);
@@ -53,9 +53,9 @@ const navButtons = [...document.querySelectorAll('nav button')];
 navButtons.forEach(button => {
   button.onclick = () => {
     const name = button.textContent;
-    if (name !== 'Dashboard' && name !== 'Settings') return toast(name + ' is coming in a later step');
-    get('dashboard').hidden = name !== 'Dashboard';
-    get('settings').hidden = name !== 'Settings';
+    const screens = ['Dashboard', 'Nutrition', 'Settings'];
+    if (!screens.includes(name)) return toast(name + ' is coming in a later step');
+    screens.forEach(s => get(s.toLowerCase()).hidden = s !== name);
     navButtons.forEach(b => b.classList.toggle('on', b === button));
     window.scrollTo(0, 0);
   };

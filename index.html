@@ -27,12 +27,12 @@
     <div>
       <p id="date" class="date"></p>
       <h1 id="greet">Welcome back</h1>
-      <p class="soft">Sample figures for now, so you can judge the design.</p>
+      <p class="soft">Steps and training are still sample figures.</p>
     </div>
   </header>
 
   <section class="stats">
-    <article><h3>Nourishment</h3><p class="big">1,420</p><p class="soft">of 2,000 kcal</p><div class="bar"><i style="width:71%"></i></div></article>
+    <article><h3>Nourishment</h3><p class="big" id="dashCal">0</p><p class="soft" id="dashGoal"></p><div class="bar"><i id="dashBar"></i></div></article>
     <article><h3>Steps</h3><p class="big">6,240</p><p class="soft">of 8,000</p><div class="bar"><i style="width:78%"></i></div></article>
     <article><h3>Water</h3><p class="big" id="water">0</p><p class="soft">of 8 glasses</p><div class="bar"><i id="waterBar"></i></div>
       <div class="row"><button id="less" aria-label="Remove a glass">−</button><button id="more">Add a glass</button></div></article>
@@ -60,9 +60,16 @@
   </section>
 </div>
 
+<div id="nutrition" hidden></div>
+
 <div id="settings" hidden>
   <h1>Settings and backups</h1>
   <p class="soft intro">Your information stays on this device. Keep backup files private and never upload them to GitHub.</p>
+  <article class="form">
+    <h2>Nutrition targets</h2>
+    <p class="soft">Personal tracking targets, not medical prescriptions. Leave blank until you choose them.</p>
+    <div class="grid" id="goals"></div>
+  </article>
   <article>
     <h2>Export a backup</h2>
     <p class="soft" id="last"></p>
@@ -82,5 +89,6 @@
 </main>
 <p id="toast" role="status"></p>
 <script src="app.js"></script>
+<script src="nutrition.js"></script>
 </body>
 </html>
