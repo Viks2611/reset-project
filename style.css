@@ -77,3 +77,14 @@ summary{font:1.5rem "Cormorant Garamond",Georgia,serif;cursor:pointer;padding:8p
 .set input[type=checkbox]{width:28px;height:28px;min-height:0;flex:none}
 .cal span.done{background:var(--gold);color:var(--wine);border-radius:12px}
 #workouts>details{margin-top:18px}
+
+/* Section colours. Delete from here down to go back to gold everywhere. */
+svg polyline{stroke:var(--gold)}
+body:not([data-screen="dashboard"]) main h1{color:var(--gold)}
+body[data-screen="nutrition"]{--gold:rgb(168,181,154);--line:rgba(168,181,154,.34)}
+body[data-screen="workouts"]{--gold:rgb(208,140,112);--line:rgba(208,140,112,.34)}
+body[data-screen="activity"]{--gold:rgb(147,175,194);--line:rgba(147,175,194,.34)}
+body[data-screen="progress"]{--gold:rgb(188,168,149);--line:rgba(188,168,149,.34)}
+body[data-screen="habits"]{--gold:rgb(212,165,165);--line:rgba(212,165,165,.34)}
+body[data-screen="journal"]{--gold:rgb(183,166,201);--line:rgba(183,166,201,.34)}
+body[data-screen="review"]{--gold:rgb(183,166,201);--line:rgba(183,166,201,.34)}

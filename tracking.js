@@ -29,7 +29,7 @@ const boxes = d => H.map((n,i) => `<label><input type="checkbox" data-i="${i}" $
 function render() {
   get('aDate').value = aDate; get('steps').value = A.days[aDate] ?? ''; get('target').value = A.target;
   get('aWeek').innerHTML = '<h2>Seven days</h2>' + [...Array(7)].map((_,i) => { const d = back(aDate,i);
-    return `<p class="line"><b>${d}</b><span>${A.days[d] || 0} steps</span></p>` + A.sessions.filter(s => s.date === d).map(s => `<div class="line"><span>${esc(s.type)} ${esc(s.name)}<br><small>${[s.min && s.min+' min', s.speed && s.speed+' km/h', s.incline && s.incline+'% incline', s.dist && s.dist+' km'].filter(Boolean).join(', ')}</small></span>${btns('s', s.id)}</div>`).join(''); }).join('');
+    return `<p class="line"><b>${d}</b><span>${A.days[d] || 0} steps</span></p>` + data.train.sessions.filter(s => s.date === d).flatMap(s => s.items.filter(i => i.cardio).flatMap(i => i.rows.filter(r => r.reps || r.dist).map(r => `<p><small>From Workouts: ${esc(data.train.names[i.ex] || i.ex)}${[r.reps && ', '+r.reps+' min', r.speed && ', '+r.speed+' km/h', r.incline && ', '+r.incline+'% incline', r.dist && ', '+r.dist+' km'].map(x => esc(x || '')).join('')}</small></p>`))).join('') + A.sessions.filter(s => s.date === d).map(s => `<div class="line"><span>${esc(s.type)} ${esc(s.name)}<br><small>${[s.min && s.min+' min', s.speed && s.speed+' km/h', s.incline && s.incline+'% incline', s.dist && s.dist+' km'].filter(Boolean).join(', ')}</small></span>${btns('s', s.id)}</div>`).join(''); }).join('');
 
   B.sort((a,b) => a.date.localeCompare(b.date));
   const k = get('metric').value || 'weight', pts = B.filter(e => e[k]);
