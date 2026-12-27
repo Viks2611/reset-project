@@ -27,7 +27,7 @@
     <div>
       <p id="date" class="date"></p>
       <h1 id="greet">Welcome back</h1>
-      <p class="soft">Steps and training are still sample figures.</p>
+      <p class="soft">Steps are still a sample figure.</p>
     </div>
   </header>
 
@@ -49,8 +49,8 @@
     <div>
       <article class="feature">
         <h2>Today’s training</h2>
-        <p class="title">Lower body strength</p>
-        <p class="soft">Five exercises, about 45 minutes</p>
+        <p class="title" id="dashTrain"></p>
+        <p class="soft" id="dashTrainInfo"></p>
       </article>
       <article>
         <h2>A note to yourself</h2>
@@ -61,6 +61,8 @@
 </div>
 
 <div id="nutrition" hidden></div>
+
+<div id="workouts" hidden></div>
 
 <div id="settings" hidden>
   <h1>Settings and backups</h1>
@@ -90,5 +92,6 @@
 <p id="toast" role="status"></p>
 <script src="app.js"></script>
 <script src="nutrition.js"></script>
+<script src="training.js"></script>
 </body>
 </html>

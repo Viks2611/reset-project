@@ -53,7 +53,7 @@ const navButtons = [...document.querySelectorAll('nav button')];
 navButtons.forEach(button => {
   button.onclick = () => {
     const name = button.textContent;
-    const screens = ['Dashboard', 'Nutrition', 'Settings'];
+    const screens = ['Dashboard', 'Nutrition', 'Workouts', 'Settings'];
     if (!screens.includes(name)) return toast(name + ' is coming in a later step');
     screens.forEach(s => get(s.toLowerCase()).hidden = s !== name);
     navButtons.forEach(b => b.classList.toggle('on', b === button));
