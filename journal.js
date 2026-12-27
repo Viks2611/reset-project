@@ -23,7 +23,7 @@ function stats(start) {
   const body = data.body.filter(e => e.weight && e.date <= days[6]).sort((a,b) => a.date.localeCompare(b.date));
   const last = body.at(-1), prev = body.at(-2);
   return [['Average daily steps', mean(steps) ?? 'none recorded'],
-    ['Workouts completed', days.filter(d => data.train.logs[d]?.done).length],
+    ['Workouts completed', data.train.sessions.filter(s => s.done && days.includes(s.date)).length],
     ['Food logged', meals.length + ' of 7 days' + (meals.length ? `, average ${mean(meals.map(l => sum(l,'cal')))} calories` : '')],
     ['Protein target met', goal ? meals.filter(l => sum(l,'p') >= goal).length + ' of ' + meals.length + ' logged days' : 'no target set'],
     ['Habits completed', (mean(habits) ?? 0) + '%'],

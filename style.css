@@ -72,3 +72,8 @@ summary{font:1.5rem "Cormorant Garamond",Georgia,serif;cursor:pointer;padding:8p
 .weekly{margin-bottom:18px}
 .form textarea{margin-top:8px}
 .entry{border-bottom:1px solid var(--line);padding:12px 0;white-space:pre-wrap}
+.set{display:flex;gap:6px;align-items:center;margin-top:8px}
+.set input{min-width:0;margin:0}
+.set input[type=checkbox]{width:28px;height:28px;min-height:0;flex:none}
+.cal span.done{background:var(--gold);color:var(--wine);border-radius:12px}
+#workouts>details{margin-top:18px}

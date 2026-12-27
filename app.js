@@ -84,7 +84,7 @@ get('export').onclick = async () => {
 };
 
 let incoming = null;
-const summary = d => Object.keys(d.food?.entries || {}).length + ' food days, ' + Object.keys(d.train?.logs || {}).length + ' workout days, ' + (d.journal?.length || 0) + ' journal entries';
+const summary = d => Object.keys(d.food?.entries || {}).length + ' food days, ' + (d.train?.sessions?.length ?? Object.keys(d.train?.logs || {}).length) + ' workout sessions, ' + (d.journal?.length || 0) + ' journal entries';
 get('choose').onclick = () => get('file').click();
 get('file').onchange = async () => {
   const file = get('file').files[0];
